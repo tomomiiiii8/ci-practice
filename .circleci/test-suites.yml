@@ -1,0 +1,7 @@
+---
+name: ci tests
+discover: find tests -name "*.test.js"
+run: node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination="<< outputs.junit >>" << test.atoms >>
+options:
+  store-test-results: true
+  max-auto-rerun: 3

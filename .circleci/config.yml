@@ -14,14 +14,7 @@ jobs:
       - image: cimg/node:22.11
     steps:
       - checkout
-      - run: mkdir -p test-results
-      - run:
-          name: Run tests 
-          # command: node --test --test-reporter=junit --test-reporter-destination=test-results/junit.xml tests/
-          # command: node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-results/junit.xml tests/
-          command: node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-results/junit.xml tests/*.test.js
-      - store_test_results:
-          path: test-results
+      - run: circleci testsuite run "ci tests"
       - store_artifacts:
           path: site
           destination: site
